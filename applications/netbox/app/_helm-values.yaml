@@ -1,5 +1,10 @@
 ## NetBox Helm values (chart: netbox-community/netbox-chart)
 
+image:
+  registry: "ghcr.io"
+  repository: "aravindh-murugesan/netbox/tata-netbox"
+  tag: "v0.1.0-beta"
+
 # Use the pre-created, SOPS-encrypted secrets
 existingSecret: netbox-config # secret_key, api_token_peppers, email_password
 superuser:
@@ -8,6 +13,11 @@ superuser:
 allowedHosts:
   - netbox.polarisw1.duckdns.org
 allowedHostsIncludesPodIP: true # needed for kubelet probes
+
+plugins: [
+  "netbox_spatial_lens",
+  "netbox_contract",
+]
 
 loginRequired: true
 
