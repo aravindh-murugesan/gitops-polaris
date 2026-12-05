@@ -3,7 +3,7 @@
 image:
   registry: "ghcr.io"
   repository: "aravindh-murugesan/netbox/tata-netbox"
-  tag: "v0.1.2-beta"
+  tag: "v0.1.3-alpha"
 
 # Use the pre-created, SOPS-encrypted secrets
 existingSecret: netbox-config # secret_key, api_token_peppers, email_password
@@ -16,6 +16,7 @@ allowedHostsIncludesPodIP: true # needed for kubelet probes
 
 plugins: [
   "netbox_custom_objects",
+  "netbox_atlas",
 ]
 
 loginRequired: true
